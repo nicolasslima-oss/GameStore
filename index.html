@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Store | MySQL CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-database"></i> Game<span>Store</span>
+            </div>
+            <button id="add-game-btn" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Novo Jogo
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="stats-container">
+            <div class="stat-card simple">
+                <div class="stat-icon"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="stat-info">
+                    <h3>Jogos no Banco</h3>
+                    <p id="total-games-count">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="search" id="search-bar" placeholder="Buscar título...">
+            </div>
+            <div class="filters">
+                <select id="filter-platform">
+                    <option value="all">Todas Plataformas</option>
+                </select>
+                <select id="sort-order">
+                    <option value="default">Padrão</option>
+                    <option value="price-asc">Preço: Menor</option>
+                    <option value="price-desc">Preço: Maior</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="list-section">
+            <ul id="game-list"></ul>
+        </section>
+    </main>
+
+    <div id="modal-backdrop" class="hidden"></div>
+    <div id="game-modal" class="hidden">
+        <div class="modal-header">
+            <h2 id="modal-title">Detalhes</h2>
+            <button id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="game-form">
+            <input type="hidden" id="game-id">
+            <div class="form-content">
+                <div class="form-inputs">
+                    <label>Título</label>
+                    <input type="text" id="title" required>
+                    
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Plataforma</label>
+                            <input type="text" id="platform" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Preço</label>
+                            <input type="number" id="price" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Gênero</label>
+                            <input type="text" id="genre">
+                        </div>
+                        <div class="input-group">
+                            <label>Ano</label>
+                            <input type="number" id="releaseYear">
+                        </div>
+                    </div>
+
+                    <label>URL da Imagem</label>
+                    <input type="text" id="imageUrl">
+                </div>
+                <div class="form-preview">
+                    <img id="poster-preview" src="https://via.placeholder.com/300x450.png?text=Capa">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="cancel-button" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-success">Salvar</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="notification-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
